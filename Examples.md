@@ -22,7 +22,7 @@ For each example, the driver code can be found under the `main` method. Other me
 
 **What it does: Indexes the latest N messages from a given room and searches through them**
 
-#### Steps:
+**Steps:**
 
 1. **Login** using username and password, and sync client with current state of rooms
 2. **Fetch N messages** from provided `SOURCE_ROOM`
@@ -34,7 +34,7 @@ For each example, the driver code can be found under the `main` method. Other me
 
 **What it does: Creates two indices for a room and searches through them together**
 
-#### Steps:
+**Steps:**
 
 1. **Login** using username and password, and sync client with current state of rooms
 2. **Fetch N1 messages** from provided `SOURCE_ROOM`
@@ -47,7 +47,7 @@ For each example, the driver code can be found under the `main` method. Other me
 
 **What it does: Creates two indices for a room, then merges them into a single index and searches through that**
 
-#### Steps:
+**Steps:**
 
 1. **Login** using username and password, and sync client with current state of rooms
 2. **Fetch N1 messages** from provided `SOURCE_ROOM`
