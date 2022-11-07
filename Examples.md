@@ -6,10 +6,10 @@ This Wiki page goes into some more detail about what each example is doing and w
 
 To run any example script, first edit the constants at the top of the script. The matrix-nio client will require your homeserver, user id and password to authenticate as you. Additionally, we require the id of the source room (i.e. the room that is to be indexed) and the destination room (i.e. the room where the index will be stored as messages). Optionally, you can tweak the number of messages to index and the maximum size of each individual document event (details below).
 
-When you're satisfied with the script's constants, just run as a module from the root directory.
+When you're satisfied with the script's constants, just run the script from the root directory (as a module).
 
 ```bash
-# Inside matrix-encrypted-search/
+# Inside matrix-encrypted-search directory
 # With an activated virtual environment
 python -m examples.basic_index
 ```
@@ -20,6 +20,13 @@ python -m examples.basic_index
 
 **Algorithms used: Index, Storage, Search**<br />
 **What it does: Indexes the latest N messages from a given room and searches through them**
+
+For each example, the driver code can be found under the `main` method. Other methods are individual independent steps in the script. For this example, the steps are as follows:
+
+1. **Login** using username and password, and sync client with current state of rooms
+2. **Fetch N messages** from provided `SOURCE_ROOM`
+3. **Create encrypted index** from messages, and then **upload** in chunks to `DESTINATION_ROOM`
+4. For each query, **search** in the created index TODO
 
 ## `multiple_indices`
 **Algorithms used: Index, Storage, Search**<br />
