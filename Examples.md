@@ -20,10 +20,11 @@ For each example, the driver code can be found under the `main` method. Other me
 
 ## `basic_index`
 
-**What it does: Indexes the latest N messages from a given room and searches through them**
+**What it does:** Indexes the latest N messages from a given room and searches through them
+
+**Mode of operation:** If you have a static room (i.e. with no activity, being used for archival purposes), then you can index it in one a big encrypted store and use the lookup table to inexpensively search the archive.
 
 **Steps:**
-
 1. **Login** using username and password, and sync client with current state of rooms
 2. **Fetch N messages** from provided `SOURCE_ROOM`
 3. **Create encrypted index** from messages, and then **upload** in chunks to `DESTINATION_ROOM`
@@ -32,10 +33,11 @@ For each example, the driver code can be found under the `main` method. Other me
 
 ## `multiple_indices`
 
-**What it does: Creates two indices for a room and searches through them together**
+**What it does:** Creates two indices for a room and searches through them together
+
+**Mode of operation:** Usually, rooms will have several indices for the last week, last month, the month before that, etc. This example demonstrates how you can search through any combination of those indices.
 
 **Steps:**
-
 1. **Login** using username and password, and sync client with current state of rooms
 2. **Fetch N1 messages** from provided `SOURCE_ROOM`
 3. **Fetch N2 messages** from provided `SOURCE_ROOM`
@@ -47,8 +49,9 @@ For each example, the driver code can be found under the `main` method. Other me
 
 **What it does: Creates two indices for a room, then merges them into a single index and searches through that**
 
-**Steps:**
+**Mode of Operation:** This example can be used in case an index is to be demoted and merged with another (say, if you want to merged the "January" index into the catchall "More than two months ago" index when April comes around).
 
+**Steps:**
 1. **Login** using username and password, and sync client with current state of rooms
 2. **Fetch N1 messages** from provided `SOURCE_ROOM`
 3. **Fetch N2 messages** from provided `SOURCE_ROOM`
