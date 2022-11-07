@@ -16,22 +16,43 @@ python -m examples.basic_index
 
 # Explanation
 
+For each example, the driver code can be found under the `main` method. Other methods are individual independent steps in the script.
+
 ## `basic_index`
 
-**Algorithms used: Index, Storage, Search**<br />
 **What it does: Indexes the latest N messages from a given room and searches through them**
 
-For each example, the driver code can be found under the `main` method. Other methods are individual independent steps in the script. For this example, the steps are as follows:
+#### Steps:
 
 1. **Login** using username and password, and sync client with current state of rooms
 2. **Fetch N messages** from provided `SOURCE_ROOM`
 3. **Create encrypted index** from messages, and then **upload** in chunks to `DESTINATION_ROOM`
-4. For each query, **search** in the created index TODO
+4. For each query, **search** in the created index and **display the results**
+5. Finally, **delete the messages** in the `DESTINATION_ROOM` that constitute this temporary index
 
 ## `multiple_indices`
-**Algorithms used: Index, Storage, Search**<br />
+
 **What it does: Creates two indices for a room and searches through them together**
 
+#### Steps:
+
+1. **Login** using username and password, and sync client with current state of rooms
+2. **Fetch N1 messages** from provided `SOURCE_ROOM`
+3. **Fetch N2 messages** from provided `SOURCE_ROOM`
+4. **Create two encrypted indices** from messages, and then **upload** them to `DESTINATION_ROOM`
+5. For each query, **search** in both indices simultaneously and **display the results**
+6. Finally, **delete the messages** in the `DESTINATION_ROOM` that constitute this temporary index
+
 ## `merging_indices`
-**Algorithms used: Index, Storage, Search, Merge**<br />
+
 **What it does: Creates two indices for a room, then merges them into a single index and searches through that**
+
+#### Steps:
+
+1. **Login** using username and password, and sync client with current state of rooms
+2. **Fetch N1 messages** from provided `SOURCE_ROOM`
+3. **Fetch N2 messages** from provided `SOURCE_ROOM`
+4. **Create two encrypted indices** from messages, and then **upload** them to `DESTINATION_ROOM`
+5. **Merge the two indices**, deleting their databases and uploading the new index to `DESTIONATION_ROOM`
+5. For each query, **search** in the new index and **display the results**
+6. Finally, **delete the messages** in the `DESTINATION_ROOM` that constitute the merged index
